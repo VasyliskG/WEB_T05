@@ -1,0 +1,46 @@
+@host = http://localhost:3000
+
+### Створити новий гаджет
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Tablet Air 11",
+  "price": 22000,
+  "stock": 5,
+  "description": "Планшет для навчання"
+}
+
+###
+
+### Отримати список гаджетів
+GET {{host}}/gadgets
+
+###
+
+### Створити коректне замовлення
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "productId": "gadget-1",
+  "quantity": 2,
+  "customerEmail": "student@college.edu"
+}
+
+###
+
+### Перевірити 404 для невідомого товару
+POST {{host}}/orders
+Content-Type: application/json
+
+{
+  "productId": "unknown-gadget",
+  "quantity": 1,
+  "customerEmail": "student@college.edu"
+}
+
+###
+
+### Отримати список замовлень
+GET {{host}}/orders
